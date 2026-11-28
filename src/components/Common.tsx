@@ -2,165 +2,150 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Github, Linkedin, Mail, Menu, X, Download } from 'lucide-react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { profileInfo } from '@/data/portfolio'
 
-// Floating Capsule Navbar with Glassmorphism
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Work', href: '#projects' },
+  { name: 'Leadership', href: '#leadership' },
+  { name: 'Contact', href: '#contact' },
+]
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setScrolled(window.scrollY > 24)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navLinks = [
-    { name: 'Home', href: '#' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Leadership', href: '#leadership' },
-    { name: 'Contact', href: '#contact' },
-  ]
-
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-[999] px-4 md:px-8 py-4 transition-all duration-300">
-        <div
-          className={`max-w-6xl mx-auto flex justify-between items-center px-6 py-3 rounded-full transition-all duration-500 ${
-            scrolled
-              ? 'glass-card border-white/10 shadow-lg shadow-black/40 backdrop-blur-md bg-slate-950/60 py-2'
-              : 'border border-transparent bg-transparent'
-          }`}
-        >
-          {/* Logo Brand */}
-          <a href="#" className="flex items-center gap-2 group cursor-pointer">
-            <span className="w-9 h-9 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 flex items-center justify-center font-bold text-white text-base shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-all font-syne">
-              R
-            </span>
-            <span className="font-syne font-bold text-lg tracking-wider text-white relative">
-              KIRDAK
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-cyan-400 group-hover:w-full transition-all duration-300" />
+      <header
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#F6F5F0]/88 backdrop-blur-md border-b border-[#141413]/10 py-3.5'
+            : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+          {/* Brand Monogram */}
+          <a href="#" className="flex items-center gap-2.5 group">
+            <span className="w-2 h-2 rounded-full bg-[#4F46E5] transition-transform duration-300 group-hover:scale-125" />
+            <span className="font-mono text-xs font-medium tracking-[0.16em] uppercase text-[#141413]">
+              Rohan Kirdak
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-xs font-semibold text-slate-300 hover:text-white transition-colors relative py-1 cursor-pointer group tracking-wide font-outfit"
+                className="text-xs font-medium text-[#57564F] hover:text-[#141413] transition-colors relative py-1 group"
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#4F46E5] group-hover:w-full transition-all duration-300" />
               </a>
             ))}
           </nav>
 
-          {/* CTA / Resume Button */}
-          <div className="hidden lg:block">
+          {/* Desktop Resume CTA */}
+          <div className="hidden lg:flex items-center gap-4">
             <a
-              href={profileInfo.resumeUrl}
+              href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
               download="Rohan_Kirdak_Resume.pdf"
-              className="px-5 py-2 text-xs font-bold font-syne text-white bg-white/5 border border-white/15 hover:border-cyan-400 hover:bg-cyan-400/10 rounded-full transition-all duration-300 flex items-center gap-1.5 cursor-pointer shadow-inner"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#141413] border border-[#141413]/20 hover:border-[#141413] hover:bg-[#141413] hover:text-[#F6F5F0] rounded-full transition-all duration-200"
             >
-              Resume ↓
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
           {/* Mobile Menu Trigger */}
           <button
+            type="button"
+            aria-label="Open navigation menu"
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 text-slate-300 hover:text-white transition-colors"
+            className="lg:hidden p-2 text-[#141413] hover:text-[#4F46E5] transition-colors"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </header>
 
-      {/* Mobile Glass Menu Drawer */}
+      {/* Editorial Full-Screen Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
-            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            className="fixed inset-0 bg-slate-950/80 z-[1000] flex lg:hidden items-center justify-center p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 bg-[#F6F5F0] z-[100] flex flex-col justify-between p-6 md:p-10 lg:hidden"
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="w-full max-w-sm glass-card border-white/10 rounded-3xl p-8 relative overflow-hidden"
-            >
+            <div className="flex items-center justify-between border-b border-[#141413]/10 pb-5">
+              <span className="font-mono text-xs tracking-[0.16em] uppercase text-[#141413]">
+                Rohan Kirdak
+              </span>
               <button
+                type="button"
+                aria-label="Close navigation menu"
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-4 right-4 p-2 text-slate-300 hover:text-white rounded-full bg-white/5 border border-white/10 transition-colors"
+                className="p-2 text-[#141413] border border-[#141413]/15 rounded-full"
               >
                 <X className="w-5 h-5" />
               </button>
+            </div>
 
-              <div className="flex flex-col items-center gap-5 mt-2">
-                {navLinks.map((link, i) => (
-                  <motion.a
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.04 }}
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-lg font-bold font-syne text-slate-100 hover:text-cyan-400 transition-colors cursor-pointer"
-                  >
-                    {link.name}
-                  </motion.a>
-                ))}
-
+            <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#141413]/10 my-auto">
+              {navLinks.map((link, idx) => (
                 <motion.a
-                  initial={{ opacity: 0, y: 15 }}
+                  key={link.name}
+                  href={link.href}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  href={profileInfo.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  download="Rohan_Kirdak_Resume.pdf"
-                  className="mt-2 w-full py-3 bg-gradient-to-r from-cyan-400 to-purple-500 text-xs font-bold font-syne text-[#030014] rounded-full text-center flex items-center justify-center gap-2 shadow-lg"
+                  transition={{ delay: idx * 0.04 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-4 flex items-center justify-between text-2xl font-medium tracking-tight text-[#141413] hover:text-[#4F46E5] transition-colors"
                 >
-                  <Download className="w-4 h-4" />
-                  Download Resume
+                  <span>{link.name}</span>
+                  <span className="font-mono text-xs text-[#8A887E]">0{idx + 1}</span>
                 </motion.a>
+              ))}
+            </nav>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                  className="w-full border-t border-white/10 pt-4 flex justify-center gap-4"
-                >
-                  <a
-                    href={profileInfo.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 rounded-full transition-all"
-                  >
-                    <Github className="w-5 h-5 text-cyan-400" />
-                  </a>
-                  <a
-                    href={profileInfo.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-white/5 border border-white/10 hover:border-cyan-400 hover:text-cyan-400 rounded-full transition-all"
-                  >
-                    <Linkedin className="w-5 h-5 text-cyan-400" />
-                  </a>
-                </motion.div>
+            <div className="pt-6 border-t border-[#141413]/10 flex flex-col gap-4">
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                download="Rohan_Kirdak_Resume.pdf"
+                className="w-full py-3.5 bg-[#141413] text-[#F6F5F0] text-xs font-medium tracking-wide rounded-full flex items-center justify-center gap-2"
+              >
+                <span>Download Resume</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <div className="flex justify-center gap-6 text-xs font-mono text-[#57564F]">
+                <a href={profileInfo.github} target="_blank" rel="noreferrer" className="hover:text-[#141413]">
+                  GitHub ↗
+                </a>
+                <a href={profileInfo.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#141413]">
+                  LinkedIn ↗
+                </a>
+                <a href={`mailto:${profileInfo.email}`} className="hover:text-[#141413]">
+                  Email ↗
+                </a>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -168,123 +153,86 @@ export function Navbar() {
   )
 }
 
-// Obsidian/Glass Footer Redesign
 export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <footer className="relative border-t border-white/5 bg-[#030014] py-12 px-6 md:px-12 overflow-hidden">
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
-          {/* Brand Col */}
-          <div className="md:col-span-2 text-left">
-            <h3 className="text-xl font-bold font-syne tracking-wider text-white mb-3">
-              ROHAN KIRDAK
-            </h3>
-            <p className="text-sm text-slate-400 max-w-md leading-relaxed mb-6 font-outfit font-light">
+    <footer className="bg-[#141413] text-[#F6F5F0] border-t border-white/10 py-14 px-6 md:px-12">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          <div className="md:col-span-6 space-y-4 text-left">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#4F46E5]" />
+              <h3 className="font-mono text-xs tracking-[0.16em] uppercase text-[#F6F5F0]">
+                Rohan Kirdak
+              </h3>
+            </div>
+            <p className="text-sm text-[#A8A69E] max-w-md leading-relaxed">
               {profileInfo.footerBio}
             </p>
-            <div className="flex gap-4 items-center">
+            <div className="flex flex-wrap gap-6 pt-2 text-xs font-mono text-[#D6D4CC]">
               <a
                 href={profileInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 bg-white/5 hover:bg-cyan-400/10 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-400 rounded-xl transition-all font-outfit text-xs font-semibold flex items-center gap-2"
+                className="hover:text-[#818CF8] transition-colors inline-flex items-center gap-1"
               >
-                <Github className="w-4 h-4 text-cyan-400" />
-                GitHub
+                GitHub <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={profileInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 bg-white/5 hover:bg-cyan-400/10 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-400 rounded-xl transition-all font-outfit text-xs font-semibold flex items-center gap-2"
+                className="hover:text-[#818CF8] transition-colors inline-flex items-center gap-1"
               >
-                <Linkedin className="w-4 h-4 text-cyan-400" />
-                LinkedIn
+                LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={`mailto:${profileInfo.email}`}
-                className="px-4 py-2 bg-white/5 hover:bg-cyan-400/10 border border-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-cyan-400 rounded-xl transition-all font-outfit text-xs font-semibold flex items-center gap-2"
+                className="hover:text-[#818CF8] transition-colors inline-flex items-center gap-1"
               >
-                <Mail className="w-4 h-4 text-cyan-400" />
-                Email
+                Email <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
 
-          {/* Quick Navigation Links */}
-          <div className="text-left">
-            <h4 className="text-sm font-semibold tracking-wider text-slate-200 uppercase mb-4 font-syne">
-              Navigation
+          <div className="md:col-span-3 text-left">
+            <h4 className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#8A887E] mb-4">
+              Index
             </h4>
-            <ul className="space-y-2 text-xs font-outfit text-slate-400">
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  About Me
-                </a>
-              </li>
-              <li>
-                <a href="#skills" className="hover:text-white transition-colors">
-                  Skills
-                </a>
-              </li>
-              <li>
-                <a href="#experience" className="hover:text-white transition-colors">
-                  Experience
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-white transition-colors">
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a href="#leadership" className="hover:text-white transition-colors">
-                  Leadership
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-white transition-colors">
-                  Contact
-                </a>
-              </li>
+            <ul className="space-y-2 text-xs text-[#D6D4CC]">
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="hover:text-white transition-colors">
+                    {link.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Focus Column */}
-          <div className="text-left">
-            <h4 className="text-sm font-semibold tracking-wider text-slate-200 uppercase mb-4 font-syne">
-              Focus
+          <div className="md:col-span-3 text-left">
+            <h4 className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#8A887E] mb-4">
+              Disciplines
             </h4>
-            <ul className="space-y-2 text-xs font-outfit text-slate-400">
+            <ul className="space-y-2 text-xs text-[#A8A69E]">
               {profileInfo.focusAreas.map((area) => (
-                <li key={area} className="font-light flex items-center gap-2">
-                  <span className="text-cyan-400">•</span> {area}
-                </li>
+                <li key={area}>{area}</li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Footer Bottom copyright */}
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-outfit">
-          <p className="font-light">
-            &copy; {new Date().getFullYear()} Rohan Kirdak. All rights reserved.
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-[#8A887E]">
+          <p>&copy; {new Date().getFullYear()} Rohan Kirdak. Engineered in Pune, India.</p>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="px-4 py-2 bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/5 text-slate-400 hover:text-white rounded-full transition-all flex items-center gap-1 cursor-pointer font-syne"
+            className="text-[#D6D4CC] hover:text-white transition-colors cursor-pointer"
           >
-            Back to Top
-            <span className="text-xs">&uarr;</span>
+            Back to top ↑
           </button>
         </div>
       </div>
@@ -292,7 +240,6 @@ export function Footer() {
   )
 }
 
-// Glowing Scroll Progress Bar
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0)
 
@@ -304,13 +251,13 @@ export function ScrollProgress() {
       setProgress(scrolled)
     }
 
-    window.addEventListener('scroll', updateProgress)
+    window.addEventListener('scroll', updateProgress, { passive: true })
     return () => window.removeEventListener('scroll', updateProgress)
   }, [])
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 z-[9999] shadow-[0_0_10px_rgba(0,212,255,0.7)]"
+    <div
+      className="fixed top-0 left-0 h-[2px] bg-[#4F46E5] z-[9999] transition-[width] duration-75"
       style={{ width: `${progress}%` }}
     />
   )

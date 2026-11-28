@@ -10,14 +10,16 @@ import {
 } from '@/sections/ContactAbout'
 
 export const metadata = {
-  title: 'Rohan Kirdak - Full Stack MERN & Next.js Developer',
-  description: 'Portfolio of Rohan Kirdak, a Full Stack MERN & Next.js Developer building scalable, responsive, and AI-powered web applications.',
-  keywords: 'Full Stack Developer, MERN, Next.js, React, Node.js, AI Applications, Portfolio, Rohan Kirdak',
+  title: 'Rohan Kirdak - Full Stack Developer | MERN, AI/ML & AWS',
+  description:
+    'Portfolio of Rohan Kirdak, a Full Stack Developer building scalable, AI-powered web applications with MERN and AWS.',
+  keywords: 'Full Stack Developer, MERN, React, Node.js, AI/ML, AWS, Portfolio, Rohan Kirdak',
   openGraph: {
-    title: 'Rohan Kirdak - Full Stack MERN & Next.js Developer',
-    description: 'Building scalable, responsive and AI-powered web applications with modern technologies.',
+    title: 'Rohan Kirdak - Full Stack Developer | MERN, AI/ML & AWS',
+    description:
+      'Portfolio of Rohan Kirdak, a Full Stack Developer building scalable, AI-powered web applications with MERN and AWS.',
     type: 'website',
-    url: 'https://rohan-portfolio.vercel.app',
+    url: 'https://portfolio-nine-cyan-23.vercel.app',
   },
 }
 

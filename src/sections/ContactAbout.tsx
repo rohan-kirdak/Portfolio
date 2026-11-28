@@ -1,61 +1,74 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useState } from 'react'
-import { Mail, Github, Linkedin, Send, Award, GraduationCap, Briefcase, Crown } from 'lucide-react'
-import { experience as fallbackTimeline, education as educationData, leadership as leadershipData, profileInfo } from '@/data/portfolio'
+import { ArrowUpRight, Mail } from 'lucide-react'
+import {
+  experience as experienceData,
+  education as educationData,
+  leadership as leadershipData,
+  profileInfo,
+} from '@/data/portfolio'
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-24 px-6 md:px-12 relative overflow-hidden bg-[#030014]">
-      {/* Glow Blob */}
-      <div className="glow-orb w-[250px] h-[250px] bg-purple-600/20 top-1/4 right-0" />
+    <section
+      id="about"
+      className="py-24 md:py-32 px-6 md:px-12 bg-[#F6F5F0] border-t border-[#141413]/10"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left Editorial Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-4 text-left space-y-6"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#57564F] block">
+              01 / About
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#141413] leading-tight">
+              Engineering with clarity,{' '}
+              <span className="font-serif italic font-normal text-[#4F46E5]">
+                precision &amp; scale.
+              </span>
+            </h2>
+            <p className="font-mono text-xs text-[#57564F]">
+              Pune, Maharashtra, India
+            </p>
+          </motion.div>
 
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold font-syne text-white tracking-wide">
-            About <span className="text-gradient-neon">Me</span>
-          </h2>
-          <div className="w-16 h-[2px] bg-cyan-400 mx-auto mt-4 rounded-full" />
-        </motion.div>
+          {/* Right Storytelling & Capabilities */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="lg:col-span-8 text-left space-y-12"
+          >
+            <p className="text-xl md:text-2xl text-[#141413] leading-[1.5] font-normal tracking-[-0.015em]">
+              {profileInfo.aboutIntro}
+            </p>
 
-        {/* Premium Intro Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl space-y-8 text-left"
-        >
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 font-outfit">
-            <span className="text-base">📍</span>
-            <span>Pune, Maharashtra, India</span>
-          </div>
-
-          <p className="text-slate-200 font-light leading-relaxed text-base md:text-lg font-outfit">
-            {profileInfo.aboutIntro}
-          </p>
-
-          {/* 3 Small Highlights */}
-          <div className="grid sm:grid-cols-3 gap-4 pt-4">
-            {profileInfo.highlights.map((highlight) => (
-              <div
-                key={highlight.title}
-                className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/40 hover:bg-cyan-400/5 transition-all group"
-              >
-                <div className="w-8 h-8 rounded-xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-3 group-hover:scale-110 transition-transform">
-                  ✦
+            {/* 3-Column Hairline Capability Index */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-[#141413]/12 pt-8 gap-8">
+              {profileInfo.highlights.map((highlight, idx) => (
+                <div key={highlight.title} className="space-y-2">
+                  <span className="font-mono text-[11px] text-[#4F46E5]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="text-base font-semibold text-[#141413] tracking-tight">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-xs text-[#57564F] leading-relaxed">
+                    {highlight.desc}
+                  </p>
                 </div>
-                <h4 className="text-sm font-bold font-syne text-white mb-1">{highlight.title}</h4>
-                <p className="text-xs text-slate-400 font-outfit">{highlight.desc}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -63,54 +76,118 @@ export function AboutSection() {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 px-6 md:px-12 relative overflow-hidden bg-[#030014]">
-      <div className="glow-orb w-[250px] h-[250px] bg-cyan-500/15 bottom-1/4 left-0" />
-
-      <div className="max-w-5xl mx-auto relative z-10">
+    <section
+      id="experience"
+      className="py-24 md:py-32 px-6 md:px-12 bg-[#F6F5F0] border-t border-[#141413]/10"
+    >
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-left space-y-3"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold font-syne text-white tracking-wide">
-            Work <span className="text-gradient-neon">Experience</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#57564F] block">
+            03 / Experience
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#141413]">
+            Career{' '}
+            <span className="font-serif italic font-normal text-[#4F46E5]">
+              Timeline
+            </span>
           </h2>
-          <div className="w-16 h-[2px] bg-purple-500 mx-auto mt-4 rounded-full" />
         </motion.div>
 
-        <div className="space-y-6 text-left">
-          {fallbackTimeline.map((item, idx) => (
+        {/* Editorial Ledger Timeline */}
+        <div className="border-t border-[#141413]/12 divide-y divide-[#141413]/12">
+          {experienceData.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="glass-card border-white/10 rounded-2xl p-6 md:p-8 hover:border-cyan-400/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="py-8 px-2 md:px-4 -mx-2 md:-mx-4 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start hover:bg-[#EDEBE4]/60 transition-colors text-left"
             >
-              <div className="space-y-2 flex-1">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xl">{item.icon}</span>
-                  <h3 className="text-xl font-bold font-syne text-white group-hover:text-cyan-300 transition-colors">
-                    {item.position}
-                  </h3>
-                  <span className="px-3 py-0.5 text-[10px] font-bold rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 font-outfit uppercase">
-                    {item.type}
-                  </span>
-                </div>
-                <p className="text-base font-semibold text-cyan-400 font-outfit">
-                  {item.company}
+              <div className="md:col-span-3 flex items-center justify-between md:block space-y-1">
+                <p className="font-mono text-xs text-[#141413] font-medium">
+                  {item.duration}
                 </p>
-                <p className="text-sm text-slate-300 font-light leading-relaxed font-outfit">
-                  {item.description}
-                </p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F46E5] block">
+                  {item.type}
+                </span>
               </div>
 
-              <div className="md:text-right flex-shrink-0">
-                <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-400 font-outfit inline-block">
-                  {item.duration}
+              <div className="md:col-span-4 space-y-1">
+                <h3 className="text-lg md:text-xl font-semibold tracking-tight text-[#141413]">
+                  {item.position}
+                </h3>
+                <p className="text-sm font-medium text-[#57564F]">{item.company}</p>
+              </div>
+
+              <p className="md:col-span-5 text-sm text-[#57564F] leading-relaxed">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function LeadershipSection() {
+  return (
+    <section
+      id="leadership"
+      className="py-24 md:py-28 px-6 md:px-12 bg-[#EDEBE4] border-t border-[#141413]/10"
+    >
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-left space-y-3"
+        >
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#57564F] block">
+            05 / Leadership &amp; Community
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#141413]">
+            Initiatives &amp;{' '}
+            <span className="font-serif italic font-normal text-[#4F46E5]">
+              Ambassador Roles
+            </span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {leadershipData.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="p-8 md:p-10 bg-[#F6F5F0] border border-[#141413]/12 flex flex-col justify-between gap-6 text-left hover:border-[#4F46E5]/40 transition-colors"
+            >
+              <div className="flex items-center justify-between border-b border-[#141413]/10 pb-4">
+                <span className="font-mono text-xs text-[#4F46E5]">
+                  0{idx + 1} / LEADERSHIP
                 </span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#57564F]">
+                  {item.organization}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-2xl font-semibold tracking-tight text-[#141413]">
+                  {item.title}
+                </h3>
+                <p className="text-sm md:text-base text-[#57564F] leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             </motion.div>
           ))}
@@ -122,114 +199,89 @@ export function ExperienceSection() {
 
 export function EducationSection() {
   return (
-    <section id="education" className="py-24 px-6 md:px-12 relative overflow-hidden bg-[#030014]">
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold font-syne text-white tracking-wide">
-            Education <span className="text-gradient-neon">Background</span>
-          </h2>
-          <div className="w-16 h-[2px] bg-cyan-400 mx-auto mt-4 rounded-full" />
-        </motion.div>
+    <section
+      id="education"
+      className="py-24 md:py-28 px-6 md:px-12 bg-[#F6F5F0] border-t border-[#141413]/10"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-4 text-left space-y-3"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#57564F] block">
+              06 / Education
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#141413]">
+              Academic{' '}
+              <span className="font-serif italic font-normal text-[#4F46E5]">
+                Foundation
+              </span>
+            </h2>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="glass-card border-white/10 rounded-3xl p-8 md:p-10 text-left space-y-6 shadow-2xl relative overflow-hidden"
-        >
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-purple-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-
-            <div className="space-y-2 flex-1">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="text-2xl font-bold font-syne text-white">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="lg:col-span-8 border border-[#141413]/12 bg-[#FFFFFF] p-8 md:p-10 text-left space-y-8"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#141413]/10 pb-6">
+              <div className="space-y-2">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-[#141413]">
                   {educationData.degree}
                 </h3>
-                <span className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 font-outfit w-fit">
-                  {educationData.duration}
-                </span>
-              </div>
-
-              <p className="text-lg font-semibold text-cyan-300 font-outfit">
-                {educationData.college}
-              </p>
-
-              <p className="text-sm text-slate-400 font-outfit">
-                {educationData.university}
-              </p>
-
-              <div className="pt-3 flex flex-wrap gap-3">
-                <span className="px-4 py-2 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-xs font-bold text-cyan-300 font-outfit">
-                  CGPA: {educationData.cgpa}
-                </span>
-                <span className="px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs font-bold text-purple-300 font-outfit">
-                  Final Year CGPA: {educationData.finalCgpa}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 pt-6 grid sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
-              <span className="text-xs font-bold font-syne text-white">{educationData.hsc}</span>
-              <span className="text-xs font-semibold text-slate-400 font-outfit">Higher Secondary</span>
-            </div>
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
-              <span className="text-xs font-bold font-syne text-white">{educationData.ssc}</span>
-              <span className="text-xs font-semibold text-slate-400 font-outfit">Secondary School</span>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-export function LeadershipSection() {
-  return (
-    <section id="leadership" className="py-20 px-6 md:px-12 relative overflow-hidden bg-[#030014]">
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-3xl md:text-4xl font-extrabold font-syne text-white tracking-wide">
-            Leadership & <span className="text-gradient-neon">Initiatives</span>
-          </h2>
-          <div className="w-12 h-[2px] bg-purple-500 mx-auto mt-3 rounded-full" />
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-6 text-left">
-          {leadershipData.map((item) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -4 }}
-              className="glass-card border-white/10 rounded-2xl p-6 hover:border-purple-400/40 transition-all flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">{item.icon}</span>
-                  <h3 className="text-lg font-bold font-syne text-white">{item.title}</h3>
-                </div>
-                <p className="text-xs font-semibold text-cyan-400 font-outfit">{item.organization}</p>
-                <p className="text-xs text-slate-300 font-light leading-relaxed font-outfit">
-                  {item.description}
+                <p className="text-sm md:text-base font-medium text-[#57564F]">
+                  {educationData.college}
+                </p>
+                <p className="text-xs font-mono text-[#8A887E]">
+                  {educationData.university}
                 </p>
               </div>
-            </motion.div>
-          ))}
+              <span className="font-mono text-xs text-[#4F46E5] shrink-0">
+                {educationData.duration}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  Overall CGPA
+                </span>
+                <span className="text-lg font-semibold text-[#141413] mt-1 block">
+                  {educationData.cgpa}
+                </span>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  Final Year
+                </span>
+                <span className="text-lg font-semibold text-[#4F46E5] mt-1 block">
+                  {educationData.finalCgpa}
+                </span>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  Higher Secondary
+                </span>
+                <span className="text-sm font-medium text-[#141413] mt-1.5 block">
+                  {educationData.hsc}
+                </span>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  Secondary School
+                </span>
+                <span className="text-sm font-medium text-[#141413] mt-1.5 block">
+                  {educationData.ssc}
+                </span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -237,213 +289,102 @@ export function LeadershipSection() {
 }
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [activeInput, setActiveInput] = useState<string | null>(null)
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!formData.name || !formData.email || !formData.message) return
-
-    setSubmitting(true)
-    try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-
-      if (res.ok) {
-        setSubmitted(true)
-        setFormData({ name: '', email: '', message: '' })
-        setTimeout(() => setSubmitted(false), 4000)
-      }
-    } catch (err) {
-      console.error(err)
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
   return (
-    <section id="contact" className="py-24 px-6 md:px-12 relative overflow-hidden bg-[#030014]">
-      <div className="glow-orb w-[300px] h-[300px] bg-cyan-500/15 bottom-0 left-0" />
-
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-extrabold font-syne text-white tracking-wide">
-            {profileInfo.contactHeading}
-          </h2>
-          <p className="text-slate-400 font-light max-w-lg mx-auto mt-4 text-sm font-outfit">
-            {profileInfo.contactSubtitle}
-          </p>
-          <div className="w-16 h-[2px] bg-purple-500 mx-auto mt-6 rounded-full" />
-        </motion.div>
-
-        <div className="grid lg:grid-cols-12 gap-12 items-stretch">
-          
+    <section
+      id="contact"
+      className="py-24 md:py-32 px-6 md:px-12 bg-[#141413] text-[#F6F5F0]"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+          {/* Left Headline & Primary CTA */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 glass-card border-white/10 rounded-3xl p-8 md:p-10 flex flex-col justify-between"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7 text-left space-y-6"
           >
-            <div className="space-y-8 text-left">
-              <div>
-                <h3 className="text-2xl font-bold font-syne text-white mb-2">Connect Directly</h3>
-                <p className="text-slate-400 font-light text-xs font-outfit">
-                  Feel free to reach out via email or connect on professional networks.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <a
-                  href={`mailto:${profileInfo.email}`}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400 hover:bg-cyan-400/5 transition-all group"
-                >
-                  <div className="p-3 bg-white/5 border border-white/10 rounded-xl group-hover:border-cyan-400/50 text-cyan-400 transition-all">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs text-slate-500 font-medium font-outfit uppercase">Email Me</p>
-                    <p className="text-sm font-bold text-slate-200 group-hover:text-cyan-300 transition-colors">
-                      {profileInfo.email}
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={profileInfo.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400 hover:bg-cyan-400/5 transition-all group"
-                >
-                  <div className="p-3 bg-white/5 border border-white/10 rounded-xl group-hover:border-cyan-400/50 text-cyan-400 transition-all">
-                    <Linkedin className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs text-slate-500 font-medium font-outfit uppercase">LinkedIn</p>
-                    <p className="text-sm font-bold text-slate-200 group-hover:text-cyan-300 transition-colors">
-                      Rohan Kirdak
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={profileInfo.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400 hover:bg-cyan-400/5 transition-all group"
-                >
-                  <div className="p-3 bg-white/5 border border-white/10 rounded-xl group-hover:border-cyan-400/50 text-cyan-400 transition-all">
-                    <Github className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs text-slate-500 font-medium font-outfit uppercase">GitHub</p>
-                    <p className="text-sm font-bold text-slate-200 group-hover:text-cyan-300 transition-colors">
-                      rohan-kirdak
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-8 border-t border-white/10 pt-6 text-left">
-              <span className="text-xs font-semibold text-slate-400 font-outfit">
-                Open for Software Developer Roles & Collaborations
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A887E] block">
+              07 / Contact
+            </span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.035em] leading-[1.06]">
+              Let&apos;s build something{' '}
+              <span className="font-serif italic font-normal text-[#818CF8]">
+                impactful.
               </span>
+            </h2>
+            <p className="text-base md:text-lg text-[#A8A69E] max-w-lg leading-relaxed">
+              {profileInfo.contactSubtitle}
+            </p>
+
+            <div className="pt-2">
+              <a
+                href={`mailto:${profileInfo.email}`}
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#F6F5F0] text-[#141413] text-xs font-semibold tracking-wide hover:bg-[#4F46E5] hover:text-white transition-colors duration-300"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Email Me</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </div>
           </motion.div>
 
+          {/* Right Direct Channels Ledger */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 glass-card border-white/10 rounded-3xl p-8 md:p-10 relative overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="lg:col-span-5 border-t border-white/15 divide-y divide-white/15 text-left"
           >
-            <form onSubmit={handleSubmit} className="space-y-6 text-left">
-              <div className="relative">
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  onFocus={() => setActiveInput('name')}
-                  onBlur={() => setActiveInput(null)}
-                  placeholder="Your Name"
-                  className={`w-full px-5 py-4 bg-slate-950/50 border rounded-2xl focus:outline-none transition-all duration-300 font-outfit text-white placeholder-slate-500 ${
-                    activeInput === 'name' 
-                      ? 'border-cyan-400/80 shadow-[0_0_15px_rgba(0,212,255,0.15)] bg-slate-950/80' 
-                      : 'border-white/10'
-                  }`}
-                />
+            <a
+              href={`mailto:${profileInfo.email}`}
+              className="py-5 flex items-center justify-between group"
+            >
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  Email
+                </span>
+                <span className="text-sm md:text-base font-medium text-[#F6F5F0] group-hover:text-[#818CF8] transition-colors">
+                  {profileInfo.email}
+                </span>
               </div>
+              <ArrowUpRight className="w-4 h-4 text-[#8A887E] group-hover:text-[#818CF8] transition-colors" />
+            </a>
 
-              <div className="relative">
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  onFocus={() => setActiveInput('email')}
-                  onBlur={() => setActiveInput(null)}
-                  placeholder="Your Email Address"
-                  className={`w-full px-5 py-4 bg-slate-950/50 border rounded-2xl focus:outline-none transition-all duration-300 font-outfit text-white placeholder-slate-500 ${
-                    activeInput === 'email' 
-                      ? 'border-cyan-400/80 shadow-[0_0_15px_rgba(0,212,255,0.15)] bg-slate-950/80' 
-                      : 'border-white/10'
-                  }`}
-                />
+            <a
+              href={profileInfo.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="py-5 flex items-center justify-between group"
+            >
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  LinkedIn
+                </span>
+                <span className="text-sm md:text-base font-medium text-[#F6F5F0] group-hover:text-[#818CF8] transition-colors">
+                  Rohan Kirdak
+                </span>
               </div>
+              <ArrowUpRight className="w-4 h-4 text-[#8A887E] group-hover:text-[#818CF8] transition-colors" />
+            </a>
 
-              <div className="relative">
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  onFocus={() => setActiveInput('message')}
-                  onBlur={() => setActiveInput(null)}
-                  placeholder="Tell me about your opportunity or project..."
-                  className={`w-full px-5 py-4 bg-slate-950/50 border rounded-2xl focus:outline-none transition-all duration-300 font-outfit text-white placeholder-slate-500 ${
-                    activeInput === 'message' 
-                      ? 'border-cyan-400/80 shadow-[0_0_15px_rgba(0,212,255,0.15)] bg-slate-950/80' 
-                      : 'border-white/10'
-                  }`}
-                />
+            <a
+              href={profileInfo.github}
+              target="_blank"
+              rel="noreferrer"
+              className="py-5 flex items-center justify-between group"
+            >
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A887E] block">
+                  GitHub
+                </span>
+                <span className="text-sm md:text-base font-medium text-[#F6F5F0] group-hover:text-[#818CF8] transition-colors">
+                  github.com/rohan-kirdak
+                </span>
               </div>
-
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={submitted || submitting}
-                className={`w-full py-4 rounded-2xl font-bold font-syne text-sm text-[#030014] tracking-wider transition-all duration-500 cursor-pointer flex items-center justify-center gap-2 shadow-lg ${
-                  submitted
-                    ? 'bg-emerald-400 text-[#030014] shadow-emerald-400/20'
-                    : 'bg-gradient-to-r from-cyan-400 to-purple-500 hover:shadow-[0_0_25px_rgba(0,212,255,0.4)] shadow-cyan-400/10'
-                }`}
-              >
-                {submitted ? (
-                  <>
-                    <span>✓ MESSAGE SENT</span>
-                  </>
-                ) : (
-                  <>
-                    <span>{submitting ? 'SENDING...' : 'SEND MESSAGE'}</span>
-                    <Send className="w-4 h-4" />
-                  </>
-                )}
-              </motion.button>
-            </form>
+              <ArrowUpRight className="w-4 h-4 text-[#8A887E] group-hover:text-[#818CF8] transition-colors" />
+            </a>
           </motion.div>
         </div>
       </div>

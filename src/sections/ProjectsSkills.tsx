@@ -122,6 +122,7 @@ function FeaturedProjectRow({
   index: number
 }) {
   const numVal = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`
+  const projectUrl = project.live || project.github
 
   return (
     <motion.article
@@ -133,17 +134,41 @@ function FeaturedProjectRow({
     >
       {/* Large Media Preview Area (Always Left on Desktop) */}
       <div className="lg:col-span-7">
-        <div className="relative aspect-video w-full bg-[#EDEBE4] border border-[#141413]/12 p-3 sm:p-4 overflow-hidden group">
-          <div className="relative w-full h-full">
-            <NextImage
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            />
+        {projectUrl ? (
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.title}`}
+            data-cursor="view"
+            className="block relative aspect-video w-full bg-[#EDEBE4] border border-[#141413]/12 p-3 sm:p-4 overflow-hidden group"
+          >
+            <div className="relative w-full h-full">
+              <NextImage
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+          </a>
+        ) : (
+          <div
+            data-cursor="view"
+            className="relative aspect-video w-full bg-[#EDEBE4] border border-[#141413]/12 p-3 sm:p-4 overflow-hidden group"
+          >
+            <div className="relative w-full h-full">
+              <NextImage
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Editorial Narrative & Actions (Always Right on Desktop) */}
@@ -221,6 +246,7 @@ function FeaturedProjectRow({
 
 function VisualGalleryCard({ project, index }: { project: ProjectItem; index: number }) {
   const numVal = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`
+  const projectUrl = project.live || project.github
 
   return (
     <motion.article
@@ -231,17 +257,41 @@ function VisualGalleryCard({ project, index }: { project: ProjectItem; index: nu
       className="flex flex-col justify-between border border-[#141413]/12 bg-[#FFFFFF] group text-left"
     >
       <div>
-        <div className="relative aspect-video w-full bg-[#EDEBE4] border-b border-[#141413]/10 p-2.5 overflow-hidden">
-          <div className="relative w-full h-full">
-            <NextImage
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
+        {projectUrl ? (
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.title}`}
+            data-cursor="view"
+            className="block relative aspect-video w-full bg-[#EDEBE4] border-b border-[#141413]/10 p-2.5 overflow-hidden"
+          >
+            <div className="relative w-full h-full">
+              <NextImage
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          </a>
+        ) : (
+          <div
+            data-cursor="view"
+            className="relative aspect-video w-full bg-[#EDEBE4] border-b border-[#141413]/10 p-2.5 overflow-hidden"
+          >
+            <div className="relative w-full h-full">
+              <NextImage
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="p-6 space-y-3">
           <div className="flex items-center justify-between text-[11px] font-mono text-[#8A887E]">

@@ -1,121 +1,98 @@
-# Rohan Kirdak - Full Stack MERN & Next.js Developer Portfolio 🚀
+# Rohan Kirdak — Portfolio Website
 
-A high-performance, dynamic portfolio website with an integrated **Full-Stack Admin Panel (`/admin`)** built using **Next.js 15, React 19, Tailwind CSS, Framer Motion, Prisma ORM, and SQLite**.
+A static, Swiss-editorial personal portfolio built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+
+🌐 **Live Portfolio**: [https://portfolio-nine-cyan-23.vercel.app](https://portfolio-nine-cyan-23.vercel.app)
 
 ---
 
-## 🌟 Portfolio Overview
+## Overview
 
-Designed and built by **Rohan Kirdak**, *Intern Software Engineer @ ScaleFull Technologies*.
+**Rohan Kirdak** — *Full Stack Developer · AI/ML Enthusiast · Cloud & DevOps*
 
-### 📱 Key Sections & Layout
-- **Hero Section**: Personal introduction as a **Full Stack MERN & Next.js Developer**, ScaleFull Technologies badge, concise bio, and direct action buttons (*View Projects*, *GitHub*, *Resume*).
-- **About Me**: Professional journey overview, educational background at CSMCOE / SPPU, and core focus highlights (*Full Stack Development*, *AI-Powered Applications*, *Scalable Web Systems*).
-- **Technical Skills**: Categorized technology stack without self-rated progress bars:
-  - **Frontend**: React.js · Next.js · JavaScript · TypeScript · HTML5 · CSS3 · Tailwind CSS · Framer Motion · GSAP
-  - **Backend**: Node.js · Express.js · REST APIs · GraphQL · JWT · Socket.IO
-  - **Database**: MongoDB · MySQL · PostgreSQL · Mongoose · Prisma
-  - **Cloud & DevOps**: AWS · Vercel · Docker · GitHub Actions
-  - **AI & APIs**: Gemini API · OpenAI API
-  - **Tools & CS**: Git · GitHub · Postman · DSA · OOP · Database Design · System Design
-- **Work Experience**:
-  - **Intern Software Engineer** | ScaleFull Technologies *(Jan 2026 – Present)*
-  - **Trainee** | Wisdom Sprouts | Java By Kiran | Cyber Success *(2026 – Present)*
+> *"Building Digital Experiences at the Intersection of Code & Intelligence."*
+
+I build scalable web applications and intelligent digital products using modern technologies, AI, and cloud infrastructure.
+
+---
+
+## Key Sections
+
+- **Hero**: Editorial introduction, positioning, `4:5` portrait frame with scroll parallax, technical identity index, and direct actions (*Explore Selected Work*, *Resume*).
+- **About**: Academic & engineering story as a **B.E. Computer Engineering (Honours, AIML)** graduate, with 3 core capabilities (*Full Stack Development*, *AI-Powered Applications*, *Cloud & Scalable Systems*).
+- **Technical Stack**: Interactive category filter (`All` + 6 domains) in an architectural capability matrix:
+  - **Frontend**: `React.js`, `JavaScript`, `TypeScript`, `HTML5`, `CSS3`, `Tailwind CSS`, `Framer Motion`
+  - **Backend**: `Node.js`, `Express.js`, `REST APIs`, `JWT`, `Socket.IO`, `Python`, `FastAPI`
+  - **Database**: `MongoDB`, `MySQL`, `PostgreSQL`, `Mongoose`
+  - **Cloud & DevOps**: `AWS`, `Vercel`, `Docker`, `GitHub Actions`
+  - **AI & ML**: `Gemini API`, `OpenAI API`, `Scikit-learn`, `Pandas`
+  - **Tools & CS**: `Git`, `GitHub`, `Postman`, `DSA`, `OOP`, `System Design`
+- **Experience**:
+  - **Intern Software Engineer** | ScaleFull Technologies, Pune *(Jan 2026 – Jul 2026)*
   - **Junior Web Developer** | Kanak Digifex NextGen Pvt. Ltd. *(Feb 2025 – Mar 2025)*
   - **Web Development Intern** | Cloud Infotech *(Jan 2025 – Feb 2025)*
-- **Featured Projects**:
-  - **01 — HireWave**: Recruitment & Hiring Platform (JWT Auth, Role Dashboards, AI Matching, Stripe, Cloudinary)
-  - **02 — StartUp Sensei**: AI Startup Mentorship Platform (Real-time Socket.IO chat, Roadmap Generator, Solo Build)
-- **Other Projects**:
-  - **03 — ShopKart**: MERN E-Commerce Platform (Razorpay Payment, Cart & Inventory, Protected Admin)
-  - **04 — ProjectHub**: Student Project Marketplace (Academic Project Showcase, Razorpay, MySQL MVC)
-  - **05 — MindEase**: AI-Powered Wellness Application (Mood Tracking, Gemini API, AI Guidance)
-- **Leadership & Initiatives**: Technical Club President & Google Student Ambassador highlights.
-- **Education**: B.E. Computer Engineering at CSMCOE / SPPU (CGPA: 7.98/10, Final Year CGPA: 8.93/10), HSC (83%), SSC (94.80%).
-- **Contact & Footer**: Direct connect buttons (*Email Me*, *LinkedIn*, *GitHub*), functional inquiry form, and navigation footer.
+  - **Trainee** | Kiran Academy (Full Stack, Python) | Java By Kiran (Java) *(2026)*
+- **Selected Work (7 Shipped Systems)**:
+  - **01 — HireWave** *(Featured)*: Recruitment & Hiring Platform (`React.js`, `Node.js`, `Express.js`, `MongoDB`, `JWT`, `Stripe`, `Cloudinary`, `Socket.IO`)
+  - **02 — HireMind AI** *(Featured)*: Multi-Agent AI Career & Job Platform (`React`, `Vite`, `Node.js`, `Express.js`, `MongoDB Atlas`, `GridFS`, `JWT`, `Gemini API`)
+  - **03 — StartUp Sensei**: AI Startup Mentorship Platform (`React.js`, `Node.js`, `Express.js`, `MongoDB`, `Socket.IO`, `OpenAI API`)
+  - **04 — ProjectHub**: Student Project Marketplace (`Node.js`, `Express.js`, `EJS`, `MySQL`, `Razorpay`)
+  - **05 — ShopKart**: MERN E-Commerce Platform (`React.js`, `Node.js`, `Express.js`, `MongoDB`, `Razorpay`)
+  - **06 — Spam Classifier API**: Machine Learning REST API (`Python`, `Scikit-learn`, `Pandas`, `TF-IDF`, `FastAPI`)
+  - **07 — Employee Management System**: Flutter Mobile App (`Flutter`, `Dart`, `Firebase`)
+- **Leadership & Initiatives**:
+  - **Technical Club President** — CSMCOE Technical Student Association
+  - **Google Student Ambassador** — GSA 2026 · Google Developer Community
+- **Education**:
+  - **Bachelor of Engineering (Computer Engineering) Honours with specialization in AIML** — Shri Chhatrapati Shivaji Maharaj College of Engineering, Nepti, Ahilyanagar (SPPU) *(2022 – 2026)*
+  - CGPA: `7.98/10` | Final Year CGPA: `8.93/10` | HSC: `83% (2022)` | SSC: `94.80% (2020)`
+- **Contact & Footer**: High-contrast dark closing band with direct `Email Me` CTA, LinkedIn, GitHub, and navigation index.
 
 ---
 
-## 👑 Full-Stack Admin Panel (`/admin`)
+## Tech Stack
 
-Manage your entire portfolio live without touching code or redeploying:
-
-- 🔐 **Authentication**: Built-in JWT & HttpOnly session cookie authentication (`admin` / `admin123`).
-- 📁 **Projects Manager**: Add, edit, delete, reorder, feature projects, add tech tags, features, and upload project images.
-- ⚡ **Skills Manager**: Add and categorize skills dynamically across 6 domain categories.
-- 👤 **Hero Profile & Bio Editor**: Live update full name, tagline, bio, and resume download link.
-- 📄 **Resume/CV Upload**: Upload new PDF resume directly from admin to replace `resume.pdf` on the live site.
-- 💼 **Experience Timeline Manager**: Manage work experience entries.
-- 📥 **Inquiries Inbox**: View contact messages sent by recruiters/clients.
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Static Export / Prerendered)
+- **UI & Language**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+- **Styling & Typography**: [Tailwind CSS](https://tailwindcss.com/), `next/font/google` (`Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`)
+- **Motion & Icons**: [Framer Motion](https://www.framer.com/motion/), [Lucide React](https://lucide.dev/)
 
 ---
 
-## 🛠️ Tech Stack
+## Local Setup
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **Library & Language**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
-- **Styling & Animations**: [Tailwind CSS](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/)
-- **Database & ORM**: [Prisma ORM](https://www.prisma.io/), [SQLite](https://www.sqlite.org/)
-- **Icons & Alerts**: [Lucide React](https://lucide.dev/), [React Hot Toast](https://react-hot-toast.com/)
-
----
-
-## ⚡ Local Setup Guide
-
-### 1. Clone & Install
 ```bash
 git clone https://github.com/rohan-kirdak/Portfolio.git
 cd Portfolio
 npm install
-```
-
-### 2. Configure Environment (`.env`)
-Create `.env` in the project root:
-```env
-DATABASE_URL="file:./dev.db"
-ADMIN_USERNAME="admin"
-ADMIN_PASSWORD="admin123"
-JWT_SECRET="rohan-portfolio-secret-2026"
-```
-
-### 3. Initialize & Seed Database
-```bash
-# Push Prisma schema to SQLite database
-npx prisma db push
-
-# Seed initial projects, skills, profile, and timeline
-npx tsx prisma/seed.ts
-```
-
-### 4. Start Development Server
-```bash
 npm run dev
 ```
 
-- 🌐 **Website**: `http://localhost:3000`
-- 🔑 **Admin Portal**: `http://localhost:3000/admin` (User: `admin` | Pass: `admin123`)
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
----
-
-## 🚀 Available Scripts
+### Available Scripts
 
 ```bash
-npm run dev       # Starts development server
-npm run build     # Builds production distribution
-npm run start     # Starts production server
+npm run dev         # Start development server
+npm run build       # Build production bundle
+npm run start       # Start production server
+npm run lint        # Run ESLint checks
+npm run type-check  # Run TypeScript type check
 ```
 
 ---
 
-## 👤 Author & Contact
+## Updating Content
 
-**Rohan Kirdak** — *Full Stack MERN & Next.js Developer*
-
-- 🌐 **Portfolio**: [https://rohan-portfolio.vercel.app](https://rohan-portfolio.vercel.app)
-- 🐙 **GitHub**: [@rohan-kirdak](https://github.com/rohan-kirdak)
-- 💼 **LinkedIn**: [Rohan Kirdak](https://www.linkedin.com/in/rohan-kirdak-240810254)
-- 📧 **Email**: [rohankirdak8756@gmail.com](mailto:rohankirdak8756@gmail.com)
+All portfolio data (profile, skills, experience, projects, leadership, education) lives in [`src/data/portfolio.ts`](src/data/portfolio.ts). Resume PDF is located at [`public/resume.pdf`](public/resume.pdf).
 
 ---
 
-Developed with ❤️ by Rohan Kirdak
+## Author & Contact
+
+**Rohan Kirdak** — *Full Stack Developer · AI/ML Enthusiast · Cloud & DevOps*
+
+- 🌐 **Portfolio**: [https://portfolio-nine-cyan-23.vercel.app](https://portfolio-nine-cyan-23.vercel.app)
+- 🐙 **GitHub**: [@rohan-kirdak](https://github.com/rohan-kirdak)
+- 💼 **LinkedIn**: [Rohan Kirdak](https://www.linkedin.com/in/rohan-kirdak-240810254)
+- 📧 **Email**: [rohankirdak8756@gmail.com](mailto:rohankirdak8756@gmail.com)

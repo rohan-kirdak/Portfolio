@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight, ArrowUp } from 'lucide-react'
 import { profileInfo } from '@/data/portfolio'
 
 const navLinks = [
@@ -260,6 +260,25 @@ export function ScrollProgress() {
       className="fixed top-0 left-0 h-[2px] bg-[#4F46E5] z-[9999] transition-[width] duration-75"
       style={{ width: `${progress}%` }}
     />
+  )
+}
+
+export function BackToTopButton() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      title="Back to top"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#141413] text-[#F6F5F0] border border-white/15 shadow-lg hover:bg-[#4F46E5] hover:border-[#4F46E5] transition-all duration-200 text-xs font-mono uppercase tracking-[0.12em] cursor-pointer"
+    >
+      <ArrowUp className="w-3.5 h-3.5" />
+      <span className="hidden sm:inline">Top</span>
+    </button>
   )
 }
 

@@ -25,7 +25,7 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen pt-28 pb-16 md:pt-32 md:pb-24 px-6 md:px-12 overflow-hidden bg-[#F6F5F0] architectural-grid"
+      className="relative min-h-screen pt-24 pb-16 md:pt-28 md:pb-20 px-6 md:px-12 overflow-hidden bg-[#F6F5F0] architectural-grid flex items-center"
     >
       {/* Delicate Paper Grain + Ambient Warm Indigo Wash */}
       <div className="absolute inset-0 bg-grain pointer-events-none" />
@@ -36,7 +36,7 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col justify-between gap-10 md:gap-14">
+      <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col justify-center gap-8 md:gap-10">
         {/* Top Editorial Metadata Strip */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -71,20 +71,26 @@ export default function HeroSection() {
         </motion.div>
 
         {/* Asymmetric 12-Column Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-8 items-center">
           {/* Left Narrative & CTAs (Cols 1-5) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-8"
+            className="lg:col-span-5 flex flex-col justify-center space-y-6 text-left"
           >
+            {/* Subtle Professional Availability Indicator */}
+            <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-[#EDEBE4] border border-[#141413]/10 text-[11px] font-mono text-[#141413]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              <span>Available for Full-Time Roles · Pune / Remote</span>
+            </div>
+
             <p className="text-base md:text-lg text-[#57564F] leading-relaxed max-w-md font-normal">
               {profileInfo.bio}
             </p>
 
             {/* Refined CTA Arrangement */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141413] text-[#F6F5F0] text-xs font-medium tracking-wide hover:bg-[#4F46E5] transition-colors duration-300"
@@ -105,29 +111,32 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Minimal Direct Links */}
-            <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center gap-6 text-xs font-mono text-[#57564F]">
+            {/* Balanced Direct Links */}
+            <div className="pt-5 border-t border-[#141413]/10 grid grid-cols-3 gap-3 max-w-sm text-xs font-mono text-[#57564F]">
               <a
                 href={profileInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#4F46E5] transition-colors inline-flex items-center gap-1"
+                className="py-2 px-3 border border-[#141413]/10 bg-[#EDEBE4]/50 hover:border-[#4F46E5]/50 hover:text-[#4F46E5] transition-colors inline-flex items-center justify-between rounded-sm"
               >
-                GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={profileInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#4F46E5] transition-colors inline-flex items-center gap-1"
+                className="py-2 px-3 border border-[#141413]/10 bg-[#EDEBE4]/50 hover:border-[#4F46E5]/50 hover:text-[#4F46E5] transition-colors inline-flex items-center justify-between rounded-sm"
               >
-                LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={`mailto:${profileInfo.email}`}
-                className="hover:text-[#4F46E5] transition-colors inline-flex items-center gap-1"
+                className="py-2 px-3 border border-[#141413]/10 bg-[#EDEBE4]/50 hover:border-[#4F46E5]/50 hover:text-[#4F46E5] transition-colors inline-flex items-center justify-between rounded-sm"
               >
-                Email <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Email</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>

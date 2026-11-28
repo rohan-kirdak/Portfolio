@@ -1,7 +1,7 @@
 'use client'
 
 import { ReactNode } from 'react'
-import Navbar, { Footer, ScrollProgress } from './Common'
+import Navbar, { Footer, ScrollProgress, BackToTopButton } from './Common'
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +12,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <BackToTopButton />
     </div>
   )
 }

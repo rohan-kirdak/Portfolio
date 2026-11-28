@@ -117,11 +117,9 @@ export function SkillsSection() {
 function FeaturedProjectRow({
   project,
   index,
-  reversed,
 }: {
   project: ProjectItem
   index: number
-  reversed: boolean
 }) {
   const numVal = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`
 
@@ -131,23 +129,25 @@ function FeaturedProjectRow({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-12 pb-16 border-t border-[#141413]/12"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center py-12 md:py-16 border-t border-[#141413]/12"
     >
-      {/* Large Media Preview Area */}
-      <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
-        <div className="relative aspect-[16/10] w-full bg-[#EDEBE4] border border-[#141413]/12 overflow-hidden group">
-          <NextImage
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
+      {/* Large Media Preview Area (Always Left on Desktop) */}
+      <div className="lg:col-span-7">
+        <div className="relative aspect-video w-full bg-[#EDEBE4] border border-[#141413]/12 p-3 sm:p-4 overflow-hidden group">
+          <div className="relative w-full h-full">
+            <NextImage
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Editorial Narrative & Actions */}
-      <div className={`lg:col-span-5 space-y-6 text-left ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
+      {/* Editorial Narrative & Actions (Always Right on Desktop) */}
+      <div className="lg:col-span-5 space-y-5 text-left">
         <div className="flex items-center justify-between border-b border-[#141413]/10 pb-3">
           <span className="font-mono text-xs text-[#4F46E5] font-medium">
             {numVal} / FEATURED
@@ -166,7 +166,7 @@ function FeaturedProjectRow({
         </p>
 
         {/* Key Features */}
-        <ul className="space-y-2 pt-2">
+        <ul className="space-y-2 pt-1">
           {project.features.map((feature, idx) => (
             <li key={idx} className="flex items-start gap-2.5 text-xs md:text-sm text-[#141413]">
               <span className="font-mono text-[#4F46E5] mt-0.5">—</span>
@@ -175,19 +175,21 @@ function FeaturedProjectRow({
           ))}
         </ul>
 
-        {/* Restrained Technology Tags (max 5) */}
-        <div className="flex flex-wrap gap-x-3 gap-y-1.5 pt-2 font-mono text-[11px] text-[#57564F]">
-          {project.tech.slice(0, 5).map((tech, i) => (
-            <span key={tech}>
+        {/* Scannable Technology Stack */}
+        <div className="flex flex-wrap gap-1.5 pt-2">
+          {project.tech.slice(0, 6).map((tech) => (
+            <span
+              key={tech}
+              className="px-2.5 py-1 bg-[#EDEBE4]/75 border border-[#141413]/10 font-mono text-[11px] text-[#141413]"
+            >
               {tech}
-              {i < Math.min(project.tech.length, 5) - 1 ? ' ·' : ''}
             </span>
           ))}
         </div>
 
-        {/* Actions */}
+        {/* Aligned Actions */}
         {(project.live || project.github) && (
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             {project.live && (
               <a
                 href={project.live}
@@ -229,14 +231,16 @@ function VisualGalleryCard({ project, index }: { project: ProjectItem; index: nu
       className="flex flex-col justify-between border border-[#141413]/12 bg-[#FFFFFF] group text-left"
     >
       <div>
-        <div className="relative aspect-[16/10] w-full bg-[#EDEBE4] border-b border-[#141413]/10 overflow-hidden">
-          <NextImage
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
+        <div className="relative aspect-video w-full bg-[#EDEBE4] border-b border-[#141413]/10 p-2.5 overflow-hidden">
+          <div className="relative w-full h-full">
+            <NextImage
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
         </div>
 
         <div className="p-6 space-y-3">
@@ -386,7 +390,6 @@ export function ProjectsSection() {
               key={project.id}
               project={project}
               index={idx}
-              reversed={idx % 2 === 1}
             />
           ))}
         </div>
